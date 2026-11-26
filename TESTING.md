@@ -70,6 +70,7 @@ In game, open Presets > Save current and confirm the button labels are fully vis
 
 - `default`: Harmony, Core and Stats Forked.
 - `dlc`: the same plus all five DLCs. Use it with `--mods dlc` to load the Biotech, Anomaly and Odyssey compatibility assemblies.
+- `perf`: `default` with Dubs Performance Analyzer after Harmony, for the shared `perf` batch only (`run perf --mods perf`). `release-check` requires a passing run of it on the released DLL.
 
 The DevTests project shadows the root `Directory.Build.props`, so it stays out of `Stats.sln` and the `Runtime Only` packaging. Its runtime folders list only the packaged subfolders (for example `Core/Assemblies`, not `Core`), so `Core/Source` is not compared with the installed mod.
 
@@ -88,6 +89,8 @@ dotnet build DevTests/StatsForked.DevTests.csproj -c Release
 python tools/stats_test.py run stats-tables --seed 1
 python tools/stats_test.py run stats-tables --mods dlc --seed 1
 python tools/stats_test.py run stats-presets --seed 1
+python tools/stats_test.py run stats-filter-popup --seed 1
+python tools/stats_test.py run perf --mods perf --seed 1
 python tools/stats_test.py close-session
 python tools/stats_test.py release-check
 ```
@@ -123,3 +126,20 @@ The cases are mechanical. The filter is set through its preset state, and the to
 ### 2026-11-09 full mod list
 
 - **`--mods full`, run `20261109-195427-run-all-s1`:** 10 of 10 gameplay cases passed (`stats-tables` and `stats-presets`), plus 13 of 13 runner self-checks. The player's active list (1,534 mods, 386 settings files) was loaded in the isolated save-data folder; the player's own ModsConfig and settings were not written. Another mod generated a 126x384 map instead of 75x75, and the batches adapted. Command: `python tools/<prefix>_test.py run run-all --mods full --seed 1 --timeout 2400`.
+
+### Batch `stats-filter-popup`
+
+Mod set `default`. It guards the 2026-11-26 report that the Source filter's options popup on Weapons / Melee was too small for its text, with misaligned row lines and options that could not be picked:
+
+- **`stats.source-filter-popup`:** the Melee Weapons table's real Source filter popup.
+- **`stats.filter-popup-columns`:** the same popup given 60 installed mods' names as options, which splits it into several columns.
+
+Each case builds the popup by reflection, as the filter button does, with the Tiny font active, because the bug came from measuring with the caller's font. It then checks that every option is in a column, that the list is wide and tall enough for each column's labels in the Small font they draw with, that each column fits the 60%-of-screen height limit, and that the window shows the whole list and lies on screen. Nothing is clicked.
+
+### 2026-11-26 run
+
+- **Environment:** RimWorld 1.7.5014 rev1195, seed 1, branch `devtests-harness` at `fab3d8b` plus the new batch, deployed with `deploy.ps1`.
+- **`default`:** `stats-tables` 5 of 5, `stats-presets` 5 of 5 and `stats-filter-popup` 2 of 2 passed (runs `20261126-134433-stats-presets-s1-435f8a73`, `20261126-134555-stats-filter-popup-s1-92630411`). On a 1707x960 screen the Melee Source popup had 1 source; the 60-option popup split into 4 columns (18, 18, 18, 6) in a 1523x573 window, with its list at 1521x521 against 1518x521 needed.
+- **`dlc`:** all three batches passed (`20261126-134713-stats-tables-s1-20ecc0c8`, `20261126-134741-stats-presets-s1-ece2d8ec`, `20261126-134745-stats-filter-popup-s1-6364899a`).
+- **`perf`:** run `20261126-134636-perf-s1-e43332a6` measured 0 ms/tick. `release-check` passed, with a warning that the mod has no targeted `perf.*` cases.
+- **Not run:** `--mods full`. The player's active list now names mods that are no longer installed and breaks some load-order rules, so the launcher refused it. `Stats.Tests` found no tests: its runtime path points at `RimWorldWin64_Data/Managed`, which the RimWorld 1.7 .NET build no longer has.

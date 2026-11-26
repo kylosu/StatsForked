@@ -18,6 +18,7 @@
   "modSets": {
     "default": ["brrainz.harmony", "ludeon.rimworld", "kylemhb.statsforked"],
     "dlc": ["brrainz.harmony", "ludeon.rimworld", "ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech",
-            "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey", "kylemhb.statsforked"]
+            "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey", "kylemhb.statsforked"],
+    "perf": ["brrainz.harmony", "dubwise.dubsperformanceanalyzer.steam", "ludeon.rimworld", "kylemhb.statsforked"]
   }
 }
