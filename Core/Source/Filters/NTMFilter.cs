@@ -19,8 +19,6 @@ public abstract class NTMFilter<TLhs, TRhs> : Filter, IPresettableFilter
     private readonly IEnumerable<NTMFilterOption<TRhs>> Options;
     private List<NTMFilterOption<TRhs>>? _OptionsList;
     private List<NTMFilterOption<TRhs>> OptionsList => _OptionsList ??= Options.ToList();
-    private OptionsWindowWidget? _OptionsWindow;
-    private OptionsWindowWidget OptionsWindow => _OptionsWindow ??= new(OptionsList, this, Operators);
     private string? _Info = null;
     private string Info
     {
@@ -109,7 +107,9 @@ public abstract class NTMFilter<TLhs, TRhs> : Filter, IPresettableFilter
 
         if (rect.ButtonTextSubtle(ButtonText, GUI.color, ButtonPadHor))
         {
-            OptionsWindow.Open();
+            // Built on every open so the layout is measured for the current
+            // screen size and UI scale, not whatever was current the first time.
+            new OptionsWindowWidget(OptionsList, this, Operators).Open();
         }
 
         GUI.color = origGUIColor;
@@ -211,17 +211,40 @@ public abstract class NTMFilter<TLhs, TRhs> : Filter, IPresettableFilter
         private const float OperatorButtonSize = 28f;
         private bool WillScrollHor = false;
         private Vector2 ScrollPosition;
-        private static readonly float OptionWidgetHeight = Text.LineHeight + OptionPadVer * 2f;
         public OptionsWindowWidget(
             List<NTMFilterOption<TRhs>> options,
             NTMFilter<TLhs, TRhs> parent,
             IEnumerable<RelOperator<TLhs, HashSet<TRhs>>> operators
         )
         {
+            // Labels draw with the Small font style, so measure with it too;
+            // the caller may have a different font active.
+            var origFont = Text.Font;
+            Text.Font = GameFont.Small;
+
+            try
+            {
+                Build(options, parent, operators, out Toolbar, out ToolbarSize, out OptionsList, out OptionsListSize);
+            }
+            finally
+            {
+                Text.Font = origFont;
+            }
+        }
+        private void Build(
+            List<NTMFilterOption<TRhs>> options,
+            NTMFilter<TLhs, TRhs> parent,
+            IEnumerable<RelOperator<TLhs, HashSet<TRhs>>> operators,
+            out Widget toolbar,
+            out Vector2 toolbarSize,
+            out Widget optionsList,
+            out Vector2 optionsListSize
+        )
+        {
             doWindowBackground = false;
             drawShadow = false;
             closeOnClickedOutside = true;
-            Toolbar = new VerticalContainer([
+            toolbar = new VerticalContainer([
                 new HorizontalContainer([
                     ..operators.Select(@operator =>
                         new Label(@operator.Symbol)
@@ -253,9 +276,9 @@ public abstract class NTMFilter<TLhs, TRhs> : Filter, IPresettableFilter
                 .BorderRight(BorderColor)
                 .WidthRel(1f),
             ]);
-            ToolbarSize = Toolbar.GetSize();
+            toolbarSize = toolbar.GetSize();
 
-            var optionsListMaxHeight = UI.screenHeight * 0.6f - ToolbarSize.y;
+            var optionsListMaxHeight = UI.screenHeight * 0.6f - toolbarSize.y;
             var columns = new List<List<Widget>>()
             {
                 new()
@@ -267,7 +290,9 @@ public abstract class NTMFilter<TLhs, TRhs> : Filter, IPresettableFilter
             {
                 Widget optionWidget = option
                 .ToWidget()
-                .PaddingAbs(OptionPadHor, OptionPadVer)
+                // Extra right padding leaves room for the hover shift, so long
+                // labels don't get clipped while hovered.
+                .PaddingAbs(OptionPadHor, OptionPadHor + OptionHoverHorShiftAmount, OptionPadVer, OptionPadVer)
                 .WidthRel(1f)
                 .HoverShiftHor(OptionHoverHorShiftAmount)
                 .Background(rect =>
@@ -286,20 +311,24 @@ public abstract class NTMFilter<TLhs, TRhs> : Filter, IPresettableFilter
                 }
 
                 var optionWidgetHeight = optionWidget.GetSize().y;
-                currentColumnHeight += optionWidgetHeight;
 
-                if (currentColumnHeight > optionsListMaxHeight)
+                // Every row after the first in a column carries a 1px separator.
+                if (currentColumn.Count > 0 && currentColumnHeight + 1f + optionWidgetHeight > optionsListMaxHeight)
                 {
                     currentColumn = [];
-                    currentColumnHeight = optionWidgetHeight;
+                    currentColumnHeight = 0f;
                     columns.Add(currentColumn);
                 }
 
                 if (currentColumn.Count > 0)
                 {
-                    optionWidget = optionWidget.PaddingAbs(0f, 0f, 1f, 0f);
+                    // Drawn per row, so separators follow each row's real height
+                    // and stay within their own column.
+                    optionWidget = optionWidget.BorderTop(BorderColor);
+                    currentColumnHeight += 1f;
                 }
 
+                currentColumnHeight += optionWidgetHeight;
                 currentColumn.Add(optionWidget);
             }
 
@@ -318,9 +347,9 @@ public abstract class NTMFilter<TLhs, TRhs> : Filter, IPresettableFilter
                 columnWidgets.Add(columnWidget);
             }
 
-            OptionsList = new HorizontalContainer(columnWidgets, stretchItems: true)
+            optionsList = new HorizontalContainer(columnWidgets, stretchItems: true)
             .WidthRel(1f);
-            OptionsListSize = OptionsList.GetSize();
+            optionsListSize = optionsList.GetSize();
         }
         public override void DoWindowContents(Rect rect)
         {
@@ -333,7 +362,7 @@ public abstract class NTMFilter<TLhs, TRhs> : Filter, IPresettableFilter
 
             var rectSize = rect.size;
 
-            rect = rect.CutTop(out Rect toolbarRect, Toolbar.GetSize().y);
+            rect = rect.CutTop(out Rect toolbarRect, ToolbarSize.y);
             Toolbar.Draw(toolbarRect, rectSize);
 
             var borderColor = BorderColor.WithGuiOpacity();
@@ -379,8 +408,6 @@ public abstract class NTMFilter<TLhs, TRhs> : Filter, IPresettableFilter
             {
                 OptionsList.Draw(rect, rectSize);
             }
-
-            DrawRowSeparators(rect, borderColor);
 
             GUIUtils.Opacity = origGUIOpacity;
             GUI.color = origGUIColor;
@@ -435,19 +462,9 @@ public abstract class NTMFilter<TLhs, TRhs> : Filter, IPresettableFilter
                 position.y = UI.screenHeight - size.y - GUIStyles.Global.Pad;
             }
 
+            position.x = Mathf.Max(position.x, 0f);
+            position.y = Mathf.Max(position.y, 0f);
             windowRect = new Rect(position, size);
-        }
-        private static void DrawRowSeparators(Rect rect, Color color)
-        {
-            var y = rect.y + OptionWidgetHeight;
-
-            if (Event.current.type != EventType.Repaint) return;
-
-            while (y < rect.yMax)
-            {
-                Verse.Widgets.DrawLineHorizontal(rect.x, y, rect.width, color);
-                y += OptionWidgetHeight + 1f;
-            }
         }
     }
 }

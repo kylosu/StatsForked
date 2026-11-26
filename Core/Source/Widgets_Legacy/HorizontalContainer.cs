@@ -65,7 +65,8 @@ public sealed class HorizontalContainer : Widget
 
         if (StretchItems)
         {
-            additionalChildWidth = Mathf.Round(size.x / Children.Count);
+            // Floor so the stretched children never add up to more than the rect.
+            additionalChildWidth = Mathf.Floor(size.x / Children.Count);
         }
 
         foreach (var child in Children)

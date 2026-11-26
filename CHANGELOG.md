@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-26
+
+### Fixed
+
+- Fixed the filter options list, such as Source on Weapons / Melee, being too small for its text, with misaligned row lines and unreachable options when it spans several columns.
+
 ## 2026-10-23
 
 ### Fixed
