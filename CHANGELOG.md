@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- Fixed the filter options list, such as Source on Weapons / Melee, being too small for its text, with misaligned row lines and unreachable options when it spans several columns.
+- Fixed filter option lists, such as Source on Weapons / Melee, being too small for their text, with misaligned row lines and options you could not pick when the list had several columns.
 
 ## 2026-10-23
 
