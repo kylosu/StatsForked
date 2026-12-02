@@ -1,65 +1,46 @@
-[h1]Description[/h1]
-[i]A maintained fork of Stats for RimWorld 1.6 and 1.7, with stronger filters, saved presets, modern expansion support, and more ways to compare equipment and content.[/i]
+[b]Unofficial continuation of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3479566439]Stats[/url] by AzkiyOne for RimWorld 1.6 and 1.7. Please report problems here, not to the original author.[/b]
 
-Stats Forked keeps the original sortable stats-table framework while updating it for current RimWorld content and larger mod lists.
+Stats Forked adds sortable tables of everything in your game, so you can compare weapons, apparel, animals, plants, beds, buildings, turrets, mechs and bionics side by side. Filters and saved presets narrow them down.
 
-[h1]Features[/h1]
+[b]Mod version:[/b] 1.0.0
+[b]Game versions:[/b] RimWorld 1.6 and 1.7
+[b]Languages:[/b] English
+
+[h2]Changes from the original[/h2]
+
 [list]
-[*][b]Sortable tables[/b] for weapons, apparel, animals, plants, beds, buildings, turrets, mechs, bionics, and general stats.
-[*][b]Inventory-aware filters[/b] for colony-owned and map-visible items.
-[*][b]Recipe filters[/b] for recipe availability, ingredients, benches, and material or stuff.
-[*][b]Saved and default presets[/b] for filters, visible columns, variant display, and expanded view.
-[*][b]Session restoration[/b] for open tables, their names, order, and the active table.
-[*][b]Yayo's Combat 3 (Continued) columns[/b] for ammo capacity and reload cost, with ammo-type and cost filters.
-[*][b]Hidden-column filters[/b] that remain active without showing the source column.
-[*][b]Searchable filter setup[/b] grouped by table, visible-column, and hidden-column filters.
-[*][b]Stuffable variants[/b] for material-specific comparisons.
-[*][b]Expanded View[/b] for multi-value rows that grow to displayed content up to ten lines, with complete values retained in tooltips.
-[*][b]Bionics comparison[/b] with body part, capacity, efficiency, special effect, and capacity-change columns.
-[*][b]Distance-based ranged DPS[/b] for close, short, medium, and long-range comparisons.
-[*][b]Compatibility modules[/b] for Biotech, Anomaly, Odyssey, and Combat Extended.
+[*]Runs on RimWorld 1.7 as well as 1.6.
+[*]Renamed tabs, default presets, and open tables restored when you reload.
+[*]Filters for colony-owned and map-visible items, and for recipe availability, ingredients, benches and materials.
+[*]Filters keep working when their column is hidden, and the Filters window marks them. The filter setup is searchable.
+[*]Stuffable variants for comparing materials.
+[*]Expanded View grows multi-value rows to show up to ten lines, with the full values in tooltips.
+[*]Bionics columns for body part, capacity, efficiency, special effect and capacity change.
+[*]Ranged DPS at close, short, medium and long range.
+[*]Ammo capacity and reload cost columns for Yayo's Combat 3 (Continued), with ammo-type and cost filters.
+[*]Modules for Biotech, Anomaly, Odyssey and Combat Extended, loaded only when that content is present. Odyssey adds books, fish, gravship systems, orbital infrastructure and unique weapons.
 [/list]
 
-[h1]How to Use[/h1]
-Open Stats from RimWorld's main tabs. Choose a table, sort the columns you care about, and use Filters to narrow the displayed definitions. Use Expanded View when you want multi-value cells to show more entries directly in each row.
+[h2]How to use[/h2]
 
-Right-click a table icon and choose Rename tab to give it a custom name. Clear the name to use its original label.
+Open Stats from RimWorld's main tabs, pick a table, sort the columns you care about, and use Filters to narrow the list. Right-click a table icon and choose Rename tab to name it. Clear the name to go back to the original label.
 
-Save a preset for a reusable table layout or choose a default preset to apply automatically when that table opens.
+Save a preset to keep a table layout, or set a default preset that applies when that table opens. Open tables, their names and order, and the active table come back when you reload.
 
-[h1]Settings and Configuration[/h1]
-Global mod settings store presets, default presets, open-table restoration, the active table, and Expanded View preferences. Filters remain active when their source columns are hidden and are identified as hidden in the Filters window.
+[h2]Requirements and compatibility[/h2]
 
-[h1]Requirements and Dependencies[/h1]
 [list]
-[*]RimWorld 1.6 and 1.7.
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url].
+[*]RimWorld 1.6 or 1.7 and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url], loaded before this mod.
+[*]The original Stats isn't needed. Don't run both.
+[*]After updating, restart RimWorld completely so the renamed compatibility assemblies load cleanly.
 [/list]
 
-[h1]Compatibility, Load Order, Multiplayer, and Save Safety[/h1]
-[list]
-[*][b]Original Stats:[/b] Not required. Do not enable it alongside Stats Forked unless deliberately testing compatibility.
-[*][b]Optional content:[/b] Biotech, Anomaly, Odyssey, and Combat Extended modules load only when their content is present. Yayo's Combat 3 ammo columns appear when that mod is enabled.
-[*][b]Odyssey:[/b] Includes tables and columns for books, fish, gravship systems, orbital infrastructure, and unique weapons.
-[*][b]Load order:[/b] Load Harmony before Stats Forked.
-[*][b]After updating:[/b] Restart RimWorld completely so renamed compatibility assemblies are loaded cleanly.
-[/list]
+[h2]License[/h2]
 
-[h1]Fork History[/h1]
-Stats was created by AzkiyOne. This fork keeps the sortable table framework usable with RimWorld 1.6 and 1.7 and larger modern mod lists.
+This project inherits the original Stats licensing terms. The repository includes GNU GPLv3 and LGPLv3 license files, which hold the applicable terms.
 
-Compared with the original, Stats Forked adds inventory and recipe filters, saved and default presets, table-session restoration, hidden-column filtering, searchable filter setup, bionics comparisons, distance-based DPS, stuffable variants, Expanded View, and current expansion and Combat Extended modules.
-
-[h1]Credits[/h1]
-Original Stats project by AzkiyOne. Stats Forked is maintained by KyleMHB. Harmony is maintained by the Harmony and RimWorld modding community.
-
-[h1]License[/h1]
-This project inherits the original Stats licensing terms. The repository includes GNU GPLv3 and LGPLv3 license files; consult those files for the applicable terms.
-
-
-[h1]Links[/h1]
+[h2]Links[/h2]
 [url=https://discord.gg/jSdyTbSYWQ][img]https://img.shields.io/badge/Join_the_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white[/img][/url]
-Support me on Ko-fi. This does not imply endorsement by the original authors.
 
 [url=https://ko-fi.com/I7L525WMJ6][img]https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white[/img][/url]
 [url=https://github.com/KyleMHB/StatsForked][img]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white[/img][/url]
@@ -68,9 +49,4 @@ Support me on Ko-fi. This does not imply endorsement by the original authors.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3479566439]Original Stats Workshop item[/url]
 [*][url=https://github.com/AzzkiyOne/Stats]Original Stats source repository[/url]
 [*][url=https://github.com/pardeike/HarmonyRimWorld/releases/latest]Harmony releases[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724294345]Better Pawn Control Forked[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3714050938]Cargo Containers Expanded[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3710884766]Everything Has Quality Reforked[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724312502]Gear Up and Go Reforked[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724311713]Outfit Stands Plus Forked[/url]
 [/list]
