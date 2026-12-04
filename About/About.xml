@@ -3,9 +3,9 @@
 <ModMetaData>
     <packageId>KyleMHB.StatsForked</packageId>
     <name>Stats Forked</name>
-    <author>KyleMHB</author>
+    <author>kylosu</author>
     <modVersion>1.0.0</modVersion>
-    <url>https://github.com/KyleMHB/Stats-Forked</url>
+    <url>https://github.com/kylosu/Stats-Forked</url>
     <description>Sortable RimWorld 1.6 and 1.7 stats tables with filters, presets, bionics, and compatibility modules.</description>
     <supportedVersions>
         <li>1.6</li>
