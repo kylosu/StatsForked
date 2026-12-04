@@ -43,7 +43,7 @@ This project inherits the original Stats licensing terms. The repository include
 [url=https://discord.gg/jSdyTbSYWQ][img]https://img.shields.io/badge/Join_the_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white[/img][/url]
 
 [url=https://ko-fi.com/I7L525WMJ6][img]https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white[/img][/url]
-[url=https://github.com/KyleMHB/StatsForked][img]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white[/img][/url]
+[url=https://github.com/kylosu/StatsForked][img]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white[/img][/url]
 [list]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3712317437]Stats Forked on Steam Workshop[/url]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3479566439]Original Stats Workshop item[/url]

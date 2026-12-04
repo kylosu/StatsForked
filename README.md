@@ -114,10 +114,10 @@ See [TESTING.md](TESTING.md) for the table-frame regression, log checks, and man
 Support me on Ko-fi. This does not imply endorsement by the original authors.
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/I7L525WMJ6)
-[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KyleMHB/StatsForked)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/kylosu/StatsForked)
 - [Original Stats Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3479566439)
-- **Source Repository:** [KyleMHB/StatsForked](https://github.com/KyleMHB/StatsForked)
-- **Issue Tracker:** [GitHub Issues](https://github.com/KyleMHB/StatsForked/issues)
+- **Source Repository:** [kylosu/StatsForked](https://github.com/kylosu/StatsForked)
+- **Issue Tracker:** [GitHub Issues](https://github.com/kylosu/StatsForked/issues)
 - **Original Project:** [AzzkiyOne/Stats](https://github.com/AzzkiyOne/Stats)
 - **Harmony:** [Harmony for RimWorld](https://github.com/pardeike/HarmonyRimWorld/releases/latest)
 
@@ -140,6 +140,6 @@ This repository includes GNU LGPL license files:
 ## Credits
 
 - Original Stats project by [AzzkiyOne](https://github.com/AzzkiyOne).
-- Stats Forked maintained by [kylohb](https://github.com/KyleMHB).
+- Stats Forked maintained by [kylohb](https://github.com/kylosu).
 - Harmony by the Harmony/RimWorld modding community.
 - Compatibility support references RimWorld expansion and mod content where available.
